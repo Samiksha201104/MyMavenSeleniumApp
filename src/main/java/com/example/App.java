@@ -9,7 +9,7 @@ public class App {
     public static void main(String[] args) {
 
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless");
+        options.addArguments("--headless=new");   // REQUIRED for Jenkins
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
 
@@ -22,7 +22,7 @@ public class App {
         driver.findElement(By.id("password")).sendKeys("secret_sauce");
         driver.findElement(By.id("login-button")).click();
 
-        System.out.println("Login Successful!");
+        System.out.println("Login test executed successfully!");
 
         driver.quit();
     }
