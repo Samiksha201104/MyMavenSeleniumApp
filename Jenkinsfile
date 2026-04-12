@@ -6,7 +6,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'master', url: 'https://github.com/Samiksha201104/MyMavenSeleniumApp.git'
@@ -27,15 +26,20 @@ pipeline {
 
         stage('Run Application') {
             steps {
-                sh 'ls target'
-                sh 'java -jar target/*shaded.jar'
+                sh '''
+                echo "Listing target folder:"
+                ls -l target
+
+                echo "Running correct jar..."
+                java -jar target/MyMavenSeleniumApp01-1.0-SNAPSHOT.jar
+                '''
             }
         }
     }
 
     post {
         success {
-            echo 'Build successful!'
+            echo 'Build and execution successful!'
         }
         failure {
             echo 'Build failed!'
